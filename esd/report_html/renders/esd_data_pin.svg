@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Data bus · D0–D7"><title>Data bus · D0–D7</title><desc>Two banks of eight output fingers drive the pad. Rserp (100 Ω placeholder) feeds the clamp and receivers.</desc><rect width="100%" height="100%" fill="white"/>
+<rect x="100" y="12" width="310" height="476" rx="10" fill="#f5f7f8" stroke="#cfdfdb"/>
+<text x="118" y="43" text-anchor="start" font-size="16" fill="#496265" font-weight="700">Output banks</text>
+<rect x="430" y="12" width="308" height="476" rx="10" fill="#edf7f3" stroke="#cfdfdb"/>
+<text x="448" y="43" text-anchor="start" font-size="16" fill="#126653" font-weight="700">Feed and clamp</text>
+<rect x="758" y="12" width="270" height="476" rx="10" fill="#f5f7f8" stroke="#cfdfdb"/>
+<text x="776" y="43" text-anchor="start" font-size="16" fill="#496265" font-weight="700">Input pair</text>
+<path d="M52 250 L245 250 L460 250" stroke="#b33920" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(52 250) rotate(0)" color="#b33920" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle r="5" fill="white"/></g>
+<text x="52" y="236" text-anchor="middle" font-size="17" fill="#b33920" font-weight="700">PAD</text>
+<g transform="translate(225 140) rotate(0)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 0H-7 M-7 -17V17 M1 -21V21 M20 -30V-20H1 M1 20H20V30 M20 0H3"/><path d="M2 0L11 -5V5Z" fill="currentColor"/></g>
+<path d="M245 90 L245 110" stroke="#183338" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(245 90) rotate(0)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle r="5" fill="white"/></g>
+<text x="245" y="76" text-anchor="middle" font-size="17" fill="#183338" font-weight="700">VCC  +5 V</text>
+<path d="M245 140 L305 140 L305 165" stroke="#185d9a" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(305 165) rotate(0)" color="#185d9a" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V6 M-14 6H14 M-9 12H9 M-4 18H4"/></g>
+<text x="305" y="205" text-anchor="middle" font-size="15" fill="#185d9a" font-weight="700">GND</text>
+<path d="M245 170 L245 250 L245 320" stroke="#b33920" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(225 350) rotate(0)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 0H-7 M-7 -17V17 M1 -21V21 M20 -30V-20H1 M1 20H20V30 M20 0H3"/><path d="M2 0L11 -5V5Z" fill="currentColor"/></g>
+<path d="M245 350 L285 350 L285 400 L245 400" stroke="#185d9a" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M245 380 L245 400 L245 410" stroke="#185d9a" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(245 410) rotate(0)" color="#185d9a" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V6 M-14 6H14 M-9 12H9 M-4 18H4"/></g>
+<text x="245" y="450" text-anchor="middle" font-size="15" fill="#185d9a" font-weight="700">GND</text>
+<path d="M190 140 L205 140" stroke="#183338" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(190 140) rotate(0)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle r="5" fill="white"/></g>
+<text x="166" y="146" text-anchor="end" font-size="17" fill="#183338" font-weight="700">UP</text>
+<path d="M190 350 L205 350" stroke="#183338" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(190 350) rotate(0)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle r="5" fill="white"/></g>
+<text x="166" y="356" text-anchor="end" font-size="17" fill="#183338" font-weight="700">DOWN</text>
+<text x="286" y="113" text-anchor="start" font-size="17" fill="#183338" font-weight="700">MoutU × 8</text>
+<text x="293" y="328" text-anchor="start" font-size="17" fill="#183338" font-weight="700">MoutD × 8</text>
+<text x="460" y="118" text-anchor="start" font-size="18" fill="#183338" font-weight="700">Small cell</text>
+<text x="460" y="141" text-anchor="start" font-size="16" fill="#496265" font-weight="400">Folded diffusion feed</text>
+<g transform="translate(490 250) rotate(270)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-21" width="14" height="42" fill="white"/><path d="M0 -30V-21 M0 21V30"/></g>
+<text x="490" y="227" text-anchor="middle" font-size="17" fill="#183338" font-weight="700">Rserp</text>
+<text x="490" y="286" text-anchor="middle" font-size="15" fill="#496265" font-weight="400">Unknown</text>
+<text x="580" y="228" text-anchor="middle" font-size="16" fill="#496265" font-weight="700">RX</text>
+<path d="M520 250 L580 250 L790 250 L830 250" stroke="#183338" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M580 250 L580 320" stroke="#183338" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(560 350) rotate(0)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 0H-7 M-7 -17V17 M1 -21V21 M20 -30V-20H1 M1 20H20V30 M20 0H3"/><path d="M2 0L11 -5V5Z" fill="currentColor"/></g>
+<path d="M580 350 L620 350 L620 400 L580 400" stroke="#185d9a" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M580 380 L580 400 L580 410" stroke="#185d9a" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M540 350 L500 350 L500 400 L580 400" stroke="#185d9a" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(580 410) rotate(0)" color="#185d9a" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V6 M-14 6H14 M-9 12H9 M-4 18H4"/></g>
+<text x="580" y="450" text-anchor="middle" font-size="15" fill="#185d9a" font-weight="700">GND</text>
+<text x="637" y="346" text-anchor="start" font-size="18" fill="#183338" font-weight="700">MggS</text>
+<text x="637" y="369" text-anchor="start" font-size="16" fill="#496265" font-weight="400">43 / 8.5 µm</text>
+<g transform="translate(840 130) rotate(0)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 0H-7 M-7 -17V17 M1 -21V21 M20 -30V-20H1 M1 20H20V30 M20 0H3"/><path d="M2 0L11 -5V5Z" fill="currentColor"/></g>
+<path d="M790 250 L790 130 L820 130" stroke="#183338" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M860 100 L860 90" stroke="#183338" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(860 90) rotate(0)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle r="5" fill="white"/></g>
+<text x="860" y="76" text-anchor="middle" font-size="17" fill="#183338" font-weight="700">INT1</text>
+<path d="M860 130 L900 130 L900 180 L860 180" stroke="#185d9a" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M860 160 L860 180 L860 190" stroke="#185d9a" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(860 190) rotate(0)" color="#185d9a" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V6 M-14 6H14 M-9 12H9 M-4 18H4"/></g>
+<text x="860" y="230" text-anchor="middle" font-size="15" fill="#185d9a" font-weight="700">GND</text>
+<text x="913" y="136" text-anchor="start" font-size="17" fill="#183338" font-weight="700">MinA</text>
+<g transform="translate(880 365) rotate(0)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-20 0H-7 M-7 -17V17 M1 -21V21 M20 -30V-20H1 M1 20H20V30 M20 0H3"/><path d="M2 0L11 -5V5Z" fill="currentColor"/></g>
+<path d="M830 250 L830 365 L860 365" stroke="#183338" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 335 L900 305" stroke="#183338" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(900 305) rotate(0)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle r="5" fill="white"/></g>
+<text x="900" y="291" text-anchor="middle" font-size="17" fill="#183338" font-weight="700">INT2</text>
+<path d="M900 365 L940 365 L940 415 L900 415" stroke="#185d9a" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 395 L900 415 L900 425" stroke="#185d9a" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(900 425) rotate(0)" color="#185d9a" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V6 M-14 6H14 M-9 12H9 M-4 18H4"/></g>
+<text x="900" y="465" text-anchor="middle" font-size="15" fill="#185d9a" font-weight="700">GND</text>
+<text x="953" y="371" text-anchor="start" font-size="17" fill="#183338" font-weight="700">MinB</text>
+<circle cx="245" cy="250" r="4.8" fill="#b33920"/>
+<circle cx="245" cy="400" r="4.8" fill="#185d9a"/>
+<circle cx="580" cy="250" r="4.8" fill="#183338"/>
+<circle cx="790" cy="250" r="4.8" fill="#183338"/>
+<circle cx="580" cy="400" r="4.8" fill="#185d9a"/>
+<circle cx="860" cy="180" r="4.8" fill="#185d9a"/>
+<circle cx="900" cy="415" r="4.8" fill="#185d9a"/>
+</svg>

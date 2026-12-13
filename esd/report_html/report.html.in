@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b2c">
+  <meta name="description" content="An illustrated guide to ESD protection on all 28 pins of the MOS 6581 SID, with die photographs, layout comparisons, schematics and ngspice results.">
+  <title>MOS 6581 SID · ESD protection</title>
+  <style>$css</style>
+</head>
+<body>
+<a class="skip" href="#matrix">Skip to die map</a>
+<header id="top">
+  <div class="wrap cover">
+    <div>
+      <p class="kicker">Commodore 64 / Sound Interface Device</p>
+      <h1>MOS 6581 SID <span>ESD protection</span></h1>
+      <p class="lead">Each filter pin and EXT IN has a diffusion plate that can conduct on a negative strike.
+      AUDIO OUT connects straight to the output follower. The digital inputs have a separate path to ground.</p>
+      <ul class="legend" aria-label="Pin protection by structure">
+        <li class="plate"><a href="#analog"><strong class="key">Diffusion plate</strong><span>1–4, 26</span></a></li>
+        <li class="direct"><a href="#audio"><strong class="key">Direct strap</strong><span>27</span></a></li>
+        <li class="gg"><a href="#digital"><strong class="key">Grounded-gate NMOS</strong><span>5–13, 15–24</span></a></li>
+        <li class="rail"><a href="#supplies"><strong class="key">Supply or ground</strong><span>14, 25, 28</span></a></li>
+      </ul>
+    </div>
+    <div class="package">
+      <div class="dip" role="group" aria-label="6581 28-pin package, top view. Follow a pin to its circuit.">
+        <div class="body" aria-hidden="true"><span>MOS &nbsp;6581</span></div>
+        $pins
+      </div>
+      <p>Top view &nbsp;·&nbsp; Select a pin to see its circuit</p>
+    </div>
+  </div>
+</header>
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="home" href="#top" aria-label="Back to 6581 pinout">6581 ↑</a>
+    <a href="#matrix">Die map</a><a href="#analog">Analogue</a><a href="#digital">Digital</a>
+    <a href="#xschem">Schematics</a><a href="#strikes">Strike paths</a><a href="#board">C64 board</a>
+    <a href="#repro">Sources</a>
+  </div>
+</nav>
+<main class="wrap">
+  <section id="matrix">
+    <p class="kicker">01 &nbsp;/&nbsp; Pad survey</p>
+    <h2>From package pin to die pad</h2>
+    <p class="intro">To trace an electrostatic discharge (ESD) into the chip, start at the bond pad.
+    Both views use the package pin numbers. Along the bottom, EXT IN, AUDIO OUT and the +12 V supply
+    sit to the left of the two filter-capacitor pairs.</p>
+    <div class="grid maps">$die $ring</div>
+    <details>
+      <summary>Pin-by-pin reference <span>All 28 pins</span></summary>
+      <div class="scroll">
+        <table class="matrix" aria-label="6581 pin protection and connected circuits">
+          <thead><tr><th>Pin</th><th>Name</th><th>Pad structure</th><th>Connected circuit</th></tr></thead>
+          <tbody>$pin_table</tbody>
+        </table>
+      </div>
+    </details>
+    <aside id="supplies">
+      <h3>Where is ground?</h3>
+      <p>The double-width pad at the top is GND (14), the substrate return. The elongated pad at lower left
+      is VCC (25, +5 V). VDD (28, +12 V) sits on the bottom edge. The survey found no dedicated rail clamp
+      at any of these three pads.</p>
+    </aside>
+  </section>
+
+  <section id="analog">
+    <p class="kicker">02 &nbsp;/&nbsp; Analogue pins</p>
+    <h2>Five octagons and one direct connection</h2>
+    <p class="intro">The same eight-sided island appears beside CAP1A, CAP1B, CAP2A, CAP2B and EXT IN.
+    Here is CAP1A, pin 1, in the photograph, the traced layers and the extracted layout.</p>
+    <div class="grid three">$cap_photo $cap_trace $cap_layout</div>
+    <div class="grid reading">
+      <div>
+        <h3>What the layout shows</h3>
+        <p>The two metal fingers are separate. Remove the octagon from the connectivity map and the pad loses
+        its connection to the circuit. The island has four contacts and no crossing polysilicon gate.
+        All five plates match across R2, R3 and R4.</p>
+      </div>
+      <div>
+        <h3>What the geometry suggests</h3>
+        <p>An n⁺ diffusion in the grounded p-type substrate would form a diode. It would conduct when the pad
+        goes negative. A positive pulse reverse-biases it. The layers show no separate transistor to
+        limit a positive pulse here. <a href="#esd_analog_octagon">See the plate model</a>.</p>
+      </div>
+    </div>
+    <details>
+      <summary>Plate dimensions and contact layout <span>CAP1A · R4</span></summary>
+      <div class="grid detail">
+        $plate_redraw
+        <div>
+          <p>At 0.315 µm per trace pixel, the 156 × 156 pixel bounding box is about 49 µm across.
+          The octagon occupies 20,188 pixels, or about 2,003 µm². The CAP1A box starts at (10104, 13999)
+          and ends at (10260, 14155).</p>
+          <p>The estimated lateral resistance is 0.49 squares × 75 Ω per square ≈ 36 Ω, or about 66 Ω
+          including assumed contact resistance. The doping and sheet resistance were not measured.</p>
+        </div>
+      </div>
+    </details>
+    <h3 id="audio">AUDIO OUT is the exception</h3>
+    <p>On pin 27, a single piece of metal runs from the pad to the output follower’s source.
+    There is no octagon and no grounded-gate clamp. The source junction itself can conduct when the pad goes negative.</p>
+    <div class="grid">$audio_photo $audio_layout</div>
+    <p>Pin 26, by contrast, goes through its octagon before reaching the filter and bypass switches.
+    Those switches match the ones on each internal voice input. The plate is the feature unique to EXT IN.</p>
+    <details><summary>Locate the two audio pins on the die <span>South edge</span></summary>$south</details>
+  </section>
+
+  <section id="digital">
+    <p class="kicker">03 &nbsp;/&nbsp; Digital inputs, data and paddles</p>
+    <h2>A transistor with its gate tied to ground</h2>
+    <p class="intro">Each of the 19 signal pins in the ranges 5–13 and 15–24 has one grounded-gate NMOS
+    transistor, or <strong>ggNMOS</strong>. Its gate and source connect to GND. A strip of diffusion
+    connects its drain to the pad. The paddle inputs use this structure too.</p>
+    <div class="grid">$reset_photo $reset_layout</div>
+    <h3>What changed between revisions?</h3>
+    <p>Compare the same patch of the RESET layout below. On R4, the control, address and paddle inputs
+    gained a wedge (A) and a larger transistor (B). The eight data pins kept the small transistor
+    and a folded feed on all three revisions.</p>
+    <div class="grid">$r3_reset $r4_reset</div>
+    <p>The RESET gate measures 27 × 138 pixels on R3 and 307 × 17 pixels on R4.
+    The photograph confirms the R4 wedge. Its shape alone cannot tell us whether it spreads current,
+    adds series resistance, or does both. The project’s 4383 chip belongs to the R3 family.</p>
+    <h3>Which side of the feed reaches the receiver?</h3>
+    <p>On RESET and D0–D7, the receiver gates connect at the <strong>clamp end</strong> of the feed.
+    Removing the drain diffusion from the connectivity map disconnects the receiver gates from the
+    pad in all three revisions. That distinction matters during a pulse: the voltage at the pad can
+    differ from the voltage at the receiver.</p>
+    <ul class="layers" aria-label="Isolated layout colours">
+      <li class="key metal">Metal</li><li class="key diffusion">Diffusion</li>
+      <li class="key poly">Polysilicon</li><li class="key contacts">Contacts</li>
+      <li class="key clamp">Clamp gate</li><li class="key receiver">Receiver gates</li>
+    </ul>
+    <div class="grid">$r3_feed $r4_feed</div>
+    <details>
+      <summary>Compare the data and paddle connections <span>D0 · POTX</span></summary>
+      <div class="grid extra-feeds">$data_feed $pot_feed</div>
+    </details>
+    <details>
+      <summary>How the paths were isolated <span>RESET · pin 5</span></summary>
+      <p>These views retain only the layers connected to the pad, plus the grounded gate for orientation.
+      Each dark spot marks a connection between layers. On R4 the wedge itself is drawn as a broad contact.
+      The images show connectivity, not measured resistance or current density.</p>
+      <p>The R4 gate lies at (15308, 13489)–(15615, 13506). Excluding the wedge contacts from the
+      extraction breaks the pad-to-drain connection; the gate and source still trace to ground.
+      On R3, the smaller gate lies at (16322, 12859)–(16349, 12997).
+      See <code>digital_pads/feed_paths.csv</code> for the contact coordinates.</p>
+    </details>
+  </section>
+
+  <section id="xschem">
+    <p class="kicker">04 &nbsp;/&nbsp; Xschem</p>
+    <h2>Six pad circuits</h2>
+    <p class="intro">Follow the <strong class="signal">pad net</strong> and the <strong class="ground">ground return</strong>.
+    Dots mark junctions. Transistor dimensions show approximate width and length.
+    Select a drawing to enlarge it, or download the corresponding Xschem file.</p>
+    <div class="sheet-index" role="group" aria-label="Circuit views">
+      $sheet_links<a href="#all-sheets">All six</a>
+    </div>
+    <div id="all-sheets">$sheets</div>
+    <p class="small">RESET illustrates a two-gate receiver. Φ2, R/W and CS each have five receiver gates in the R4
+    extraction. RX denotes the receiver side of a distributed feed. The Xschem files use 100 Ω placeholders
+    for Rwedge and Rserp. Device sizes and the placement of lumped resistances are approximate.</p>
+  </section>
+
+  <section id="strikes">
+    <p class="kicker">05 &nbsp;/&nbsp; Discharge paths</p>
+    <h2>Which way does current flow?</h2>
+    <p class="intro">The signs refer to pad voltage relative to GND. <strong class="flow">Green arrows show
+    conventional current</strong> assuming a return through pin 14. These are plausible paths through the
+    observed structures. Neither the trigger voltage nor the current the chip can survive is known.</p>
+    <figure class="path">
+      <div class="art" data-title="Digital input · positive strike">$digital_path</div>
+      <figcaption>
+        <span class="overline">Digital input &nbsp;/&nbsp; positive</span>
+        <h3>A possible path to ground</h3>
+        <p>Drain avalanche can trigger a parasitic bipolar transistor in the ggNMOS. If it triggers, the voltage
+        drops as current rises. This is called <strong>snapback</strong>. On RESET, the receiver sees
+        the remaining voltage at RX. The pad can rise higher because current flows through the feed.</p>
+      </figcaption>
+    </figure>
+    <figure class="path">
+      <div class="art" data-title="Analogue plate · negative strike">$negative_path</div>
+      <figcaption>
+        <span class="overline">Pins 1–4, 26 &nbsp;/&nbsp; negative</span>
+        <h3>The substrate supplies current</h3>
+        <p>A negative pad makes the grounded substrate more positive than the diffusion. The junction conducts
+        <strong>from ground towards the pad</strong>. The pad can go further negative than the junction
+        because current also flows through part of the plate resistance.</p>
+      </figcaption>
+    </figure>
+    <figure class="path">
+      <div class="art" data-title="CAP1B or CAP2B · positive strike">$positive_path</div>
+      <figcaption>
+        <span class="overline">Pins 2, 4 &nbsp;/&nbsp; positive, unpowered</span>
+        <h3>The input gate can rise with the pad</h3>
+        <p>Reverse bias blocks the forward path. Voltage can build across the input gate oxide.
+        The 470 pF board capacitor connects each B pin to its matching A pin. It can slow a voltage change,
+        but it provides no fixed clamp to ground.</p>
+      </figcaption>
+    </figure>
+    <h3>How power and polarity affect the path</h3>
+    <div class="scroll">
+      <table class="scenarios" aria-label="Inferred paths for powered and unpowered strikes">
+        <thead><tr><th>Pin group</th><th>Positive · powered</th><th>Positive · unpowered</th><th>Negative · either state</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Control &amp; address</th><td>Possible ggNMOS snapback.</td><td>Trigger does not require logic power.</td><td>Drain-to-substrate junction.</td></tr>
+          <tr><th scope="row">Data bus</th><td>Driver state can add a channel path.</td><td>Small ggNMOS may trigger.</td><td>Clamp and output junctions.</td></tr>
+          <tr><th scope="row">POTY, POTX</th><td>Discharge transistor may also be on.</td><td>Possible ggNMOS snapback.</td><td>Drain-to-substrate junction.</td></tr>
+          <tr><th scope="row">CAP1A, CAP2A</th><td>Amplifier conduction depends on bias.</td><td>No dedicated positive clamp visible.</td><td>Plate and amplifier junctions.</td></tr>
+          <tr><th scope="row">CAP1B, CAP2B</th><td>Internal paths depend on filter bias.</td><td>Input gate oxide exposed.</td><td>Plate and filter junctions.</td></tr>
+          <tr><th scope="row">EXT IN</th><td>Switch state matters.</td><td>Switch diffusions exposed.</td><td>Plate and switch junctions.</td></tr>
+          <tr><th scope="row">AUDIO OUT</th><td>Follower bias and rail impedance matter.</td><td>No guaranteed path to VDD.</td><td>Follower source junction.</td></tr>
+          <tr><th scope="row">VCC, VDD, GND</th><td colspan="3">No dedicated rail clamp found. Current depends on the return pin, rail connections and internal junctions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="board">
+    <p class="kicker">06 &nbsp;/&nbsp; Board protection</p>
+    <h2>What the stock C64 adds</h2>
+    <p class="intro">On assembly 250425, the connector and the SID pin are two different strike locations.
+    Neither audio line has a dedicated transient-voltage suppressor (TVS) in this schematic.</p>
+    <div class="grid stock">
+      $stock
+      <div>
+        <h3>At the audio jack</h3>
+        <p>A pulse on CN5 pin 3 can couple through the 10 µF capacitor C13 to the emitter of Q2.
+        Its junctions can be stressed. R7 and C37 filter the connection back to the SID.</p>
+        <h3>At the SID itself</h3>
+        <p>A hit on pin 27 bypasses that isolation. R6 is a 1 kΩ load to ground; it does not set a clamp voltage.
+        On the input side, CN5 pin 5 connects through C12 to pin 26, with R3 on the connector side.</p>
+        <a href="#esd_audio_out">Trace the output schematic ↑</a>
+      </div>
+    </div>
+    <h3>External protection options</h3>
+    <p>These are starting points for a board design. A 12 V stand-off voltage leaves room for the normal
+    analogue signal. It does not mean a TVS will hold the pin at 12 V during a pulse.</p>
+    <div class="grid additions">
+      <figure>
+        <div class="art" data-title="Proposed TVS placement · CAP2">$cap_network</div>
+        <figcaption><strong>Proposed additions in green</strong>C11 stays between pins 3 and 4.
+        Repeat this arrangement for C10 between pins 1 and 2.</figcaption>
+      </figure>
+      <dl class="options">
+        <div><dt>CAP1 and CAP2 <small>1–4</small></dt>
+        <dd>Try a low-leakage, low-capacitance TVS from <em>each</em> pad to ground with a short return.
+        Check leakage at operating bias and temperature.</dd></div>
+        <div><dt>EXT IN <small>26</small></dt>
+        <dd>Evaluate a 1 kΩ entry resistor and a low-capacitance TVS at the SID end.
+        In a separate capacitance sweep with a 125 kΩ source, the model predicts a gain change at
+        20 kHz of $ext20 dB with 20 pF and $ext100 dB with 100 pF.</dd></div>
+        <div><dt>AUDIO OUT <small>27</small></dt>
+        <dd>A higher-current TVS such as an SMAJ12A-class part is a candidate at the SID socket.
+        A suppressor at CN5 would intercept a connector strike before C13 and Q2.</dd></div>
+      </dl>
+    </div>
+    <h3>Filter response: leakage matters more than capacitance</h3>
+    <p>Each run below adds either capacitance or a constant leakage current to ground at all four filter
+    pins. The baseline includes the plate model, 470 pF filter capacitors and resonance setting 15.
+    Cutoff is the frequency where gain drops 3 dB
+    below its low-frequency value.</p>
+    <div class="measurements">
+      $response
+      <table class="numbers" aria-label="Change in simulated cutoff versus the baseline">
+        <thead><tr><th>Added per pin</th><th>Cutoff</th><th>Change</th></tr></thead>
+        <tbody>$ac_table</tbody>
+      </table>
+    </div>
+    <p>The 100 nA leakage case moved the cutoff substantially. The proposed screening target is
+    <strong>10 nA or less per pin</strong> at operating bias and temperature. That target still needs testing.</p>
+    <aside>
+      <h3>Pulse simulation is not a survival rating</h3>
+      <p>With one D12-class TVS on CAP2B, the model predicts pad peaks of <strong>$pulse_small V at 1.33 A</strong> and
+      <strong>$pulse_large V at 30 A</strong>. The model assumes a 1.7 Ω dynamic resistance, so the
+      voltage rises with current.
+      These are idealised current pulses, not HBM or IEC qualification tests. Parallel devices would need
+      current-sharing and layout checks. The on-die model does not establish a safe voltage for either polarity.</p>
+    </aside>
+  </section>
+
+  <section id="repro">
+    <p class="kicker">07 &nbsp;/&nbsp; Evidence and reproduction</p>
+    <h2>What the evidence can establish</h2>
+    <blockquote>“All inputs contain protection circuitry to prevent damage due to high static discharges.”
+      <cite>MOS Technology 6581 datasheet · October 1982 · Absolute Maximum Ratings</cite>
+    </blockquote>
+    <p>The datasheet gives no ESD test level or clamp voltage. It refers to inputs, so the sentence
+    does not establish protection for AUDIO OUT. The layout identifies connections; the discharge paths are
+    engineering interpretations. No SID was powered or stressed in this investigation.</p>
+    <details>
+      <summary>Specimens, revisions and open questions</summary>
+      <ul>
+        <li>Huth’s R4AR 3488 micrograph and the R4 trace align to about 30 pixels. R3 4885 photographs
+        provide a second check. The project’s R3 4383 is a different specimen.</li>
+        <li>After registration, the five octagons have identical outlines in the R2, R3 and R4 traces.
+        The R3-to-R4 diffusion offset is (+2, +12) pixels. The 8580R5 trace has five similar blocks; their exact pin mapping is unresolved.</li>
+        <li>Unknowns include plate doping, the resistance of the R4 wedge, any second role of the data-pin transistor,
+        hot TVS leakage and the actual snapback thresholds. A Level-1 MOS model cannot predict snapback.</li>
+        <li>The proposed powered-off current–voltage checks compare the five plates with the follower source
+        and measure leakage on pins 2 and 4. See <code>REPORT.md</code> §10 for the unexecuted protocol.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Source material and model assumptions</summary>
+      <ul>
+        <li><b>Photographs:</b> Huth, retronn.de. Tile provenance in <code>optical/tiles.md</code>.
+        <b>Layer traces:</b> Tommi Lempinen via libsidplayfp/SID_schematics.
+        Pin census: <code>digital_pads/revision_comparison.csv</code>. The isolated routes come from
+        <code>digital_pads/feed_paths.py</code>.</li>
+        <li><b>Circuit sources:</b> MOS 6581 datasheet, SID_schematics pin pages, ttlworks and Grue analyses
+        (<code>reference/REFERENCE.md</code>). C64 schematic 251469 sheet 1, via zimmers.net
+        (<code>external_pcb/stock_board/</code>).</li>
+        <li><b>Layout:</b> <code>analog_pads/</code>, <code>digital_pads/</code> and <code>optical/</code>
+        contain the KLayout cells and renders. <code>klayout/INDEX.md</code> indexes the 57 GDS files.
+        Revision evidence is in <code>revisions/NOTES.md</code>.</li>
+        <li><b>Models:</b> the plate schematic uses the 36 Ω split model in <code>revisions/esd_candidates.lib</code>.
+        The board simulations use a 50 Ω series element and a pad-side diode. See <code>device_model/NOTES.md</code>
+        and <code>external_pcb/NOTES.md</code> for the sensitivity studies.</li>
+        <li><b>Results:</b> cutoff and pulse values come from <code>external_pcb/results_ac.csv</code> and
+        <code>results_esd.csv</code>. The curves use the complex AC samples in <code>external_pcb/runs/</code>.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Regenerate the report and circuit files</summary>
+      <p>Run from the repository root with the prepared investigation files and Pillow installed.
+      The first command builds this offline page, all six .sch files and their SVG views.
+      The optional second command checks connectivity with Xschem.</p>
+      <pre><code>ESD=experiments/mechanicus_round21/esd
+.venv/bin/python "$$ESD/report_html/build_report.py"
+.venv/bin/python "$$ESD/report_html/make_esd_schematics.py" --check-netlists</code></pre>
+      <p>See <code>report_html/README.md</code> for the image sources, the ngspice rerun command
+      and the KLayout inventory check.</p>
+    </details>
+  </section>
+</main>
+<footer><div class="wrap"><span>MOS 6581 SID &nbsp;/&nbsp; ESD protection</span><a href="#top">Back to pinout ↑</a></div></footer>
+<dialog aria-labelledby="viewer-title">
+  <div class="viewer-controls">
+    <strong id="viewer-title"></strong>
+    <button type="button" id="zoom">Zoom in</button>
+    <button type="button" id="close">Close</button>
+  </div>
+  <div id="viewport" tabindex="0"></div>
+</dialog>
+<script>$js</script>
+</body>
+</html>

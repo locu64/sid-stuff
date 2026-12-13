@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Diffusion plate · CAP1A/B, CAP2A/B and EXT IN"><title>Diffusion plate · CAP1A/B, CAP2A/B and EXT IN</title><desc>Lumped model: 36 Ω lateral resistance. Substrate is the anode; the diffusion is the cathode.</desc><rect width="100%" height="100%" fill="white"/>
+<rect x="160" y="12" width="520" height="296" rx="10" fill="#edf7f3" stroke="#cfdfdb"/>
+<text x="178" y="43" text-anchor="start" font-size="16" fill="#126653" font-weight="700">One contacted diffusion plate</text>
+<path d="M70 120 L260 120" stroke="#b33920" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M320 120 L420 120 L520 120" stroke="#183338" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M580 120 L770 120" stroke="#183338" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(70 120) rotate(0)" color="#b33920" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle r="5" fill="white"/></g>
+<text x="70" y="106" text-anchor="middle" font-size="17" fill="#b33920" font-weight="700">PAD</text>
+<g transform="translate(770 120) rotate(0)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle r="5" fill="white"/></g>
+<text x="770" y="106" text-anchor="middle" font-size="17" fill="#183338" font-weight="700">INT</text>
+<text x="70" y="157" text-anchor="middle" font-size="16" fill="#496265" font-weight="400">Bond pad</text>
+<text x="770" y="157" text-anchor="middle" font-size="16" fill="#496265" font-weight="400">To circuit</text>
+<g transform="translate(290 120) rotate(270)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-21" width="14" height="42" fill="white"/><path d="M0 -30V-21 M0 21V30"/></g>
+<text x="290" y="96" text-anchor="middle" font-size="18" fill="#183338" font-weight="700">Ra  18 Ω</text>
+<g transform="translate(550 120) rotate(270)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-21" width="14" height="42" fill="white"/><path d="M0 -30V-21 M0 21V30"/></g>
+<text x="550" y="96" text-anchor="middle" font-size="18" fill="#183338" font-weight="700">Rb  18 Ω</text>
+<text x="420" y="96" text-anchor="middle" font-size="16" fill="#496265" font-weight="400">MID</text>
+<path d="M420 120 L420 160" stroke="#183338" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(420 190) rotate(180)" color="#183338" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -30V-11 M-12 -11H12L0 11Z M-13 11H13 M0 11V30" fill="white"/></g>
+<path d="M420 220 L420 245" stroke="#185d9a" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(420 245) rotate(0)" color="#185d9a" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V6 M-14 6H14 M-9 12H9 M-4 18H4"/></g>
+<text x="420" y="285" text-anchor="middle" font-size="15" fill="#185d9a" font-weight="700">GND</text>
+<text x="460" y="186" text-anchor="start" font-size="18" fill="#183338" font-weight="700">D_oct</text>
+<text x="460" y="209" text-anchor="start" font-size="16" fill="#496265" font-weight="400">Substrate junction</text>
+<text x="385" y="178" text-anchor="end" font-size="16" fill="#496265" font-weight="400">Cathode</text>
+<text x="385" y="211" text-anchor="end" font-size="16" fill="#185d9a" font-weight="400">Anode</text>
+<circle cx="420" cy="120" r="4.8" fill="#183338"/>
+</svg>
